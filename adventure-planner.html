@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer 2026 Sawaya Family Adventure</title>
+<style>
+  :root {
+    --sage-bg: #EAF0EA;
+    --sage-border: #C9D8CC;
+    --forest: #2E7D4F;
+    --forest-dark: #234534;
+    --forest-mid: #5A8468;
+    --forest-soft: #6B8A74;
+    --cream: #FBFAF6;
+    --card-bg: #FFFFFF;
+    --card-border: #E4E7E2;
+    --text-dark: #2A2E2B;
+    --text-mid: #5C635E;
+    --text-light: #8A928C;
+    --amber: #C99A2E;
+    --amber-dark: #8A6A1E;
+    --amber-bg: #FAEEDA;
+    --purple: #8B6DAE;
+    --purple-dark: #6B4E85;
+    --purple-bg: #EFEAF6;
+    --food: #C77A3E;
+    --food-dark: #8A5426;
+    --food-bg: #F6E7D5;
+    --blue: #3E7CA8;
+    --blue-dark: #2A5A7C;
+    --blue-bg: #E4EFF6;
+    --dog: #6B8E6B;
+    --dog-bg: #E6EFE4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+  .sans { font-family: system-ui, -apple-system, sans-serif; }
+
+  /* Hero */
+  .hero {
+    background: var(--sage-bg);
+    border-bottom: 1px solid var(--sage-border);
+    padding: 2rem 1.5rem 1.5rem;
+  }
+  .hero-inner { max-width: 1100px; margin: 0 auto; }
+  .hero-eyebrow {
+    font-family: system-ui, sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--forest-mid);
+    margin-bottom: 0.6rem;
+  }
+  .hero-title {
+    font-size: 34px; font-weight: 700; line-height: 1.1; color: var(--forest-dark);
+    margin-bottom: 0.4rem; letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    font-family: system-ui, sans-serif; font-size: 14px; color: var(--forest-soft);
+    margin-bottom: 1.4rem;
+  }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+  .search-wrap { flex: 1; min-width: 220px; position: relative; }
+  .search-wrap i {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--text-light); font-size: 16px;
+  }
+  #search {
+    width: 100%; background: #fff; border: 1px solid var(--sage-border);
+    border-radius: 10px; padding: 11px 12px 11px 36px; font-size: 14px;
+    color: var(--text-dark); font-family: system-ui, sans-serif; outline: none;
+    transition: border-color 0.15s;
+  }
+  #search:focus { border-color: var(--forest); }
+  #search::placeholder { color: var(--text-light); }
+  .rain-btn {
+    background: #fff; border: 1px solid var(--sage-border); border-radius: 10px;
+    padding: 11px 16px; font-size: 13px; color: var(--forest-mid);
+    font-family: system-ui, sans-serif; font-weight: 500; cursor: pointer;
+    white-space: nowrap; display: flex; align-items: center; gap: 7px;
+    transition: all 0.15s;
+  }
+  .rain-btn:hover { border-color: var(--forest); }
+  .rain-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+  /* Stop tabs */
+  .stops-bar { background: #fff; border-bottom: 1px solid var(--card-border); position: sticky; top: 0; z-index: 20; }
+  .stops-inner { max-width: 1100px; margin: 0 auto; display: flex; overflow-x: auto; scrollbar-width: none; }
+  .stops-inner::-webkit-scrollbar { display: none; }
+  .stop-tab {
+    padding: 14px 20px; font-family: system-ui, sans-serif; font-size: 13px;
+    color: var(--text-mid); border-bottom: 2.5px solid transparent; white-space: nowrap;
+    cursor: pointer; background: none; border-top: none; border-left: none; border-right: none;
+    transition: all 0.15s; font-weight: 500;
+  }
+  .stop-tab:hover { color: var(--forest); }
+  .stop-tab.active { color: var(--forest); border-bottom-color: var(--forest); }
+  .stop-tab .stop-dates { display: block; font-size: 11px; color: var(--text-light); font-weight: 400; margin-top: 1px; }
+
+  /* Mood pills */
+  .mood-bar { background: var(--cream); border-bottom: 1px solid var(--card-border); position: sticky; top: 49px; z-index: 19; }
+  .mood-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; scrollbar-width: none; }
+  .mood-inner::-webkit-scrollbar { display: none; }
+  .mood-pill {
+    padding: 6px 14px; border-radius: 20px; font-family: system-ui, sans-serif;
+    font-size: 12.5px; border: 1px solid var(--card-border); color: var(--text-mid);
+    cursor: pointer; white-space: nowrap; background: #fff; font-weight: 500;
+    transition: all 0.15s; display: flex; align-items: center; gap: 5px;
+  }
+  .mood-pill:hover { border-color: var(--forest); color: var(--forest); }
+  .mood-pill.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+  .mood-pill.emile.active { background: var(--amber); border-color: var(--amber); }
+  .mood-pill.maggie.active { background: var(--purple); border-color: var(--purple); }
+  .mood-pill.emile { color: var(--amber-dark); border-color: #E8D3A0; }
+  .mood-pill.maggie { color: var(--purple-dark); border-color: #D6C8E6; }
+  .mood-pill.emile:hover { border-color: var(--amber); color: var(--amber-dark); }
+  .mood-pill.maggie:hover { border-color: var(--purple); color: var(--purple-dark); }
+
+  /* Content */
+  .content { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+  .stop-intro { margin: 8px 0 24px; padding: 18px 20px; background: var(--sage-bg); border-radius: 14px; border: 1px solid var(--sage-border); }
+  .stop-intro h2 { font-size: 22px; color: var(--forest-dark); margin-bottom: 4px; }
+  .stop-intro .meta { font-family: system-ui, sans-serif; font-size: 12.5px; color: var(--forest-mid); margin-bottom: 8px; font-weight: 500; }
+  .stop-intro p { font-family: system-ui, sans-serif; font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
+
+  .category { margin-bottom: 28px; }
+  .cat-label {
+    font-family: system-ui, sans-serif; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 7px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--card-border);
+  }
+  .cat-label i { font-size: 15px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 14px;
+    overflow: hidden; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .card-img { height: 130px; background-size: cover; background-position: center; background-color: var(--sage-bg); position: relative; }
+  .card-img-fallback { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.9); }
+  .card-img-fallback i { font-size: 32px; }
+  .card-badges { position: absolute; top: 8px; left: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .badge {
+    font-family: system-ui, sans-serif; font-size: 10px; font-weight: 600;
+    padding: 3px 8px; border-radius: 20px; backdrop-filter: blur(4px);
+    background: rgba(255,255,255,0.92); color: var(--forest-dark);
+  }
+  .badge.rain { background: rgba(62,124,168,0.92); color: #fff; }
+  .badge.book { background: rgba(199,122,62,0.92); color: #fff; }
+  .card-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; }
+  .card-name { font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; line-height: 1.25; }
+  .card-desc { font-family: system-ui, sans-serif; font-size: 12.5px; color: var(--text-mid); line-height: 1.5; flex: 1; margin-bottom: 10px; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card-tag {
+    font-family: system-ui, sans-serif; font-size: 10.5px; font-weight: 600;
+    padding: 3px 9px; border-radius: 12px; background: var(--dog-bg); color: var(--forest);
+  }
+  .card-tag.emile { background: var(--amber-bg); color: var(--amber-dark); }
+  .card-tag.maggie { background: var(--purple-bg); color: var(--purple-dark); }
+  .card-tag.food { background: var(--food-bg); color: var(--food-dark); }
+  .card-tag.fishing { background: var(--blue-bg); color: var(--blue-dark); }
+  .card-link {
+    font-family: system-ui, sans-serif; font-size: 11px; font-weight: 600; color: var(--forest);
+    text-decoration: none; display: flex; align-items: center; gap: 3px;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  .empty { text-align: center; padding: 60px 20px; color: var(--text-light); font-family: system-ui, sans-serif; }
+  .empty i { font-size: 40px; display: block; margin-bottom: 12px; opacity: 0.5; }
+  .empty p { font-size: 15px; }
+
+  .result-count { font-family: system-ui, sans-serif; font-size: 12px; color: var(--text-light); margin-bottom: 16px; }
+
+  /* Modal */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(35,45,40,0.55);
+    z-index: 100; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 18px; max-width: 480px; width: 100%;
+    max-height: 88vh; overflow-y: auto;
+  }
+  .modal-img { height: 200px; background-size: cover; background-position: center; background-color: var(--sage-bg); border-radius: 18px 18px 0 0; }
+  .modal-body { padding: 22px 24px 26px; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.92);
+    border: none; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text-dark);
+  }
+  .modal h2 { font-size: 24px; color: var(--forest-dark); margin-bottom: 8px; }
+  .modal-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .modal-desc { font-family: system-ui, sans-serif; font-size: 14px; color: var(--text-mid); line-height: 1.65; margin-bottom: 18px; }
+  .modal-detail { font-family: system-ui, sans-serif; display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 13.5px; color: var(--text-dark); border-top: 1px solid var(--card-border); }
+  .modal-detail i { color: var(--forest); font-size: 17px; margin-top: 1px; }
+  .modal-detail a { color: var(--forest); }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .modal-btn {
+    flex: 1; text-align: center; padding: 11px; border-radius: 10px; font-family: system-ui, sans-serif;
+    font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: none;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .modal-btn.primary { background: var(--forest); color: #fff; }
+  .modal-btn.secondary { background: var(--sage-bg); color: var(--forest-dark); border: 1px solid var(--sage-border); }
+
+  .footer-note { max-width: 1100px; margin: 0 auto; padding: 0 16px 40px; font-family: system-ui, sans-serif; font-size: 11.5px; color: var(--text-light); font-style: italic; line-height: 1.6; }
+
+  @media (max-width: 600px) {
+    .hero-title { font-size: 27px; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .card-img { height: 100px; }
+    .card-name { font-size: 13px; }
+    .card-desc { font-size: 11.5px; }
+    .stop-tab { padding: 12px 14px; }
+  }
+  @media (max-width: 400px) {
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/tabler-icons.min.css">
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Northeast RV Trip · Jul 31 – Aug 14, 2026</p>
+    <h1 class="hero-title">Summer 2026 Sawaya Family Adventure</h1>
+    <p class="hero-sub sans">Stowe, VT · Shelburne, NH · Acadia, ME — mountain biking, fly fishing &amp; the coast of Maine</p>
+    <div class="controls">
+      <div class="search-wrap">
+        <i class="ti ti-search"></i>
+        <input type="text" id="search" placeholder="Search activities, places, restaurants..." autocomplete="off">
+      </div>
+      <button class="rain-btn" id="rainBtn"><i class="ti ti-cloud-rain"></i> Rainy day mode</button>
+    </div>
+  </div>
+</div>
+
+<div class="stops-bar">
+  <div class="stops-inner" id="stopsBar"></div>
+</div>
+
+<div class="mood-bar">
+  <div class="mood-inner" id="moodBar"></div>
+</div>
+
+<div class="content" id="content"></div>
+
+<div class="footer-note" id="footerNote"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script>
+// ============ LINK HANDLING ============
+// gsearch() builds a Google search URL for a business we couldn't verify a direct site for.
+// This guarantees the link always lands somewhere correct rather than risking a wrong/dead URL.
+function gsearch(q){ return 'https://www.google.com/search?q=' + encodeURIComponent(q); }
+
+// ============ DATA ============
+const STOPS = [
+  { id: 'all', name: 'All stops', dates: '' },
+  { id: 'firstnight', name: 'Getting there', dates: 'Jul 31 – Aug 1' },
+  { id: 'stowe', name: 'Stowe, VT', dates: 'Aug 1–3' },
+  { id: 'burlington', name: 'Burlington', dates: 'Optional' },
+  { id: 'shelburne', name: 'Shelburne, NH', dates: 'Aug 4–6' },
+  { id: 'acadia', name: 'Acadia, ME', dates: 'Aug 7–12' },
+];
+
+const STOP_INTROS = {
+  firstnight: { title: 'Getting there — the drive up', meta: 'Fri Jul 31 depart ~noon · Sat Aug 1 ride Killington', text: 'Route: I-81 N through Harrisburg PA → Binghamton → I-88 NE. Night 1 at Frosty Acres in Duanesburg NY (~6.5 hrs, electric hookup for AC). Saturday: hop to Killington, ride the bike park a couple hours (covered by Loam Pass), then ~1.5 hrs on to Stowe.' },
+  stowe: { title: 'Stowe, Vermont', meta: 'Aug 1–3 · 3 nights · Mountain View Campground', text: 'Your MTB and fly fishing basecamp. Three trail networks in town, world-class dining in Waterbury, swimming holes, and an easy hop to Burlington and Lake Champlain. Mountain View Campground sits right on the Lamoille River.' },
+  shelburne: { title: 'Shelburne, NH', meta: 'Aug 4–6 · 3 nights · Timberland Campground', text: 'Northern White Mountains basecamp on the Androscoggin River. Surprisingly deep MTB on the Coös Trails, grand-slam trout fishing right behind camp, and Mt. Washington in your backyard. Timberland Campground has a river walk to the water.' },
+  acadia: { title: 'Acadia / Bar Harbor, ME', meta: 'Aug 7–12 · 6 nights · Mt Desert Narrows', text: 'The main event. Carriage road biking, world-class saltwater fishing (August is bluefin season), iron-rung scrambles, and lobster every night. Mt Desert Narrows sits right on the water, 10 minutes from Bar Harbor.' },
+  burlington: { title: 'Burlington & Lake Champlain', meta: 'Optional half-day from Stowe', text: 'A flexible PM option — fish or bike in the morning, then head down around lunch for the waterfront, Church Street, and a lakeside dinner or sunset cruise. Best on a clear day when the Adirondacks are visible across the water. About 40 min from Stowe.' },
+};
+
+// category definitions with icons
+const CATEGORIES = {
+  mtb: { label: 'Mountain biking', icon: 'ti-bike' },
+  fishing: { label: 'Fly fishing & fishing', icon: 'ti-fish' },
+  hiking: { label: 'Hiking', icon: 'ti-mountain' },
+  water: { label: 'Swimming & paddling', icon: 'ti-swimming' },
+  food: { label: 'Restaurants & breweries', icon: 'ti-tools-kitchen-2' },
+  shops: { label: 'Shops & specialty stores', icon: 'ti-shopping-bag' },
+  maggie: { label: 'For Maggie — spa & scenic', icon: 'ti-flower' },
+  emile: { label: 'For Emile — arcades & fun', icon: 'ti-device-gamepad-2' },
+  logistics: { label: 'Camp & logistics', icon: 'ti-tent' },
+  daytrip: { label: 'Day trips', icon: 'ti-map-2' },
+};
+
+// mood filters map to categories + special tags
+const MOODS = [
+  { id: 'all', label: 'All', match: () => true },
+  { id: 'mtb', label: 'MTB', match: a => a.cat === 'mtb' },
+  { id: 'fishing', label: 'Fishing', match: a => a.cat === 'fishing' },
+  { id: 'hiking', label: 'Hiking', match: a => a.cat === 'hiking' },
+  { id: 'water', label: 'Swim & paddle', match: a => a.cat === 'water' },
+  { id: 'food', label: 'Food & drink', match: a => a.cat === 'food' },
+  { id: 'shops', label: 'Shops', match: a => a.cat === 'shops' },
+  { id: 'emile', label: 'For Emile', cls: 'emile', match: a => a.cat === 'emile' || a.emile },
+  { id: 'maggie', label: 'For Maggie', cls: 'maggie', match: a => a.cat === 'maggie' || a.maggie },
+  { id: 'dog', label: 'Dog friendly', match: a => a.dog },
+  { id: 'rain', label: 'Rainy day', match: a => a.rain },
+];
+
+// The activities. img = Unsplash source keyword URL
+const ACTIVITIES = [
+  // ===== STOWE =====
+  { stop:'stowe', cat:'mtb', name:'Cady Hill Forest', desc:'Stowe Trails\' flagship network — 50+ miles of singletrack across town. The Florence ("Flo") flow trail is the celebrated must-ride.', tag:'Stowe', link:'https://stowetrails.org/trails/', img:'mountain-bike-forest-trail', dog:false,
+    details:{ best:'Start here day 1 to get your bearings', access:'Cady Hill lot off Mountain Rd', note:'Ranch Camp bike shop is right at the trailhead — rentals, repairs, burritos' } },
+  { stop:'stowe', cat:'mtb', name:'Adams Camp + Trapp Trails', desc:'Technical and flowy mix across 513 acres, connecting to the Von Trapp network. Home to the longest wooden MTB bridge in Vermont.', tag:'Stowe', link:'https://stowetrails.org/trails/', img:'mountain-biking-vermont', dog:false,
+    details:{ best:'Day 2 ride — needs a Trapp day pass for the connector', note:'"Serenity and Adrenaline" trail has skinnies, bridges, jumps and drops' } },
+  { stop:'stowe', cat:'mtb', name:'Sterling Forest', desc:'The most backcountry-feeling of Stowe\'s networks — hand-built roots and rocks with the closest views of Mt. Mansfield.', tag:'Stowe', link:'https://stowetrails.org/trails/', img:'forest-singletrack', dog:false,
+    details:{ best:'Save for your last day once you know the area', note:'More climbing and a wilder feel than Cady Hill' } },
+  { stop:'stowe', cat:'mtb', name:'Bolton Valley Bike Park', desc:'Nearest lift-served park to Stowe — built by Gravity Logic (of Whistler fame). Flow, jumps, downhill for every level.', tag:'30 min from Stowe', link:gsearch('Bolton Valley bike park Vermont'), img:'downhill-mountain-bike-park', dog:false,
+    details:{ best:'The one true lift-served day of the trip', hours:'Open Wed–Sun — check August dates', note:'Live music at the base most afternoons' } },
+  { stop:'stowe', cat:'fishing', name:'The Fly Rod Shop', desc:'The definitive local guide operation. Sunrise & sunset trips on the Lamoille, Winooski, Dog and Little Rivers, plus lake fishing.', tag:'Stowe', link:'https://www.flyrodshop.com/', img:'fly-fishing-river', dog:false,
+    details:{ best:'Book a guided half-day at sunrise for August', note:'Higher elevation keeps brook trout fishing strong all summer' } },
+  { stop:'stowe', cat:'fishing', name:'Upper Lamoille tailwater', desc:'The stretch below the Morrisville dam stays cooler in August and holds all three trout species plus the odd landlocked salmon.', tag:'Stowe', link:'https://www.flyrodshop.com/', img:'trout-river-vermont', dog:true,
+    details:{ best:'Early morning — main-stem Lamoille can top 70°F midday', note:'Bring a thermometer and fish the cool water' } },
+  { stop:'stowe', cat:'hiking', name:'Stowe Recreation Path', desc:'5.2 paved miles along the river to a covered bridge, with swimming and picnic spots. Connects to the off-leash Quiet Path.', tag:'Stowe', link:gsearch('Stowe Recreation Path Vermont'), img:'vermont-walking-path', dog:true,
+    details:{ best:'Easy evening walk with Luna', note:'Quiet Path allows dogs off-leash under voice control' } },
+  { stop:'stowe', cat:'hiking', name:'Wiessner Woods', desc:'2.8 mostly-flat miles through hardwood forest with a scenic creek. Great for all dogs including older ones.', tag:'Stowe', link:gsearch('Wiessner Woods Stowe Vermont'), img:'vermont-forest-trail', dog:true, details:{ best:'Quiet, shaded, easy' } },
+  { stop:'stowe', cat:'water', name:'Bingham Falls', desc:'Stowe\'s signature swimming hole — a 25-ft cascade into a deep cold pool via a short 0.3-mi hike. Cliff jumping for the brave.', tag:'Stowe', link:'https://www.alltrails.com/trail/us/vermont/bingham-falls-trail', img:'waterfall-swimming-hole', dog:true,
+    details:{ best:'Hit it on a hot afternoon after an MTB morning — 10 min from Cady Hill', note:'Arrive early on summer afternoons, it gets busy' } },
+  { stop:'stowe', cat:'water', name:'Waterbury Reservoir', desc:'A big beautiful lake with a day-use beach. Swimming, SUP and kayak rentals, dogs welcome in the water.', tag:'Waterbury', link:'https://vtstateparks.com/littleriver.html', img:'vermont-reservoir-lake', dog:true, details:{ best:'Full afternoon of calm-water paddling', access:'Blush Hill Rd access' } },
+  { stop:'stowe', cat:'water', name:'Vermont Canoe & Kayak', desc:'Guided tours and self-guided rentals on the Lamoille — 4.5 to 8.5 mile floats through farmland and forest.', tag:'Stowe', link:gsearch('Vermont Canoe and Kayak Lamoille River'), img:'kayaking-river', dog:false,
+    details:{ best:'The "Ice Cream Float" tour is a family favorite', phone:'802-644-8336' } },
+  { stop:'stowe', cat:'food', name:'Hen of the Wood', desc:'Multiple James Beard nominations, widely called the best restaurant in Vermont. Mushroom toast and Parker House rolls are essential.', tag:'Waterbury', tagType:'food', link:gsearch('Hen of the Wood Waterbury Vermont'), img:'farm-to-table-restaurant', dog:false, book:true, details:{ best:'The one dinner to book well ahead' } },
+  { stop:'stowe', cat:'food', name:'Doc Ponds', desc:'Casual local favorite from the Hen of the Wood team. Great beer list, dogs welcome on the deck, no reservations.', tag:'Stowe', tagType:'food', link:gsearch('Doc Ponds Stowe Vermont'), img:'gastropub-beer', dog:true, details:{ best:'Easy arrival-night dinner' } },
+  { stop:'stowe', cat:'food', name:'The Alchemist', desc:'Home of Heady Topper. Seasonal outdoor beer garden, dogs welcome outside. A rainy-day rite of passage.', tag:'Stowe', tagType:'food', link:gsearch('The Alchemist brewery Stowe Vermont'), img:'craft-brewery-beer', dog:true, rain:true, details:{ best:'Grab a 4-pack of Heady to go' } },
+  { stop:'stowe', cat:'food', name:'Von Trapp Brewing', desc:'Austrian-style lagers with sweeping mountain views and a dog-friendly beer garden. Free brewery tours.', tag:'Stowe', tagType:'food', link:gsearch('Von Trapp Brewing Stowe Vermont'), img:'mountain-beer-garden', dog:true, rain:true, details:{ best:'Sunset lagers with a Mt. Mansfield view' } },
+  { stop:'stowe', cat:'maggie', name:'Spa at Topnotch', desc:'Award-winning 35,000 sq ft spa — 120+ treatments, 30 rooms, indoor/outdoor pools and hot tubs. Day passes available.', tag:'Stowe', tagType:'maggie', link:gsearch('Spa at Topnotch Resort Stowe Vermont'), img:'luxury-spa', dog:false, rain:true, maggie:true, details:{ best:'Book a treatment for a day you\'re on the bike' } },
+  { stop:'stowe', cat:'maggie', name:'Spa at Spruce Peak', desc:'18 treatment rooms, a Healing Lodge, outdoor pool and Mt. Mansfield views. A full wellness journey with every treatment.', tag:'Stowe', tagType:'maggie', link:gsearch('Spa at Spruce Peak Stowe Vermont'), img:'spa-wellness-mountain', dog:false, rain:true, maggie:true, details:{ best:'Very convenient at the mountain base' } },
+  { stop:'stowe', cat:'emile', name:'Stowe Bowl', desc:'Boutique 8-lane bowling with great food and a full bar. Call ahead, lanes fill fast on rainy days. Run by the Sun & Ski Inn.', tag:'Stowe', tagType:'emile', link:'https://www.stowebowl.com/', img:'bowling-alley', dog:false, rain:true, emile:true, details:{ best:'Perfect rainy evening', phone:'802-253-2494', note:'1613 Mountain Rd, open from 4pm' } },
+  { stop:'stowe', cat:'emile', name:'Stowe Golf Park', desc:'Pro-grade "miniaturized" real golf course with manicured greens — fun for teens and adults, right on the Rec Path.', tag:'Stowe', tagType:'emile', link:gsearch('Stowe Golf Park mini golf Vermont'), img:'mini-golf-course', dog:false, emile:true, details:{ hours:'9am–sunset, 7 days', best:'Walkable from the Rec Path' } },
+  { stop:'stowe', cat:'emile', name:'Stowe Cinema 3 Plex', desc:'Three-screen movie theater in Stowe Village — an easy afternoon matinee when the weather turns.', tag:'Stowe', tagType:'emile', link:gsearch('Stowe Cinema 3 Plex Vermont'), img:'movie-theater', dog:false, rain:true, emile:true, details:{ best:'Rainy-day fallback in the village' } },
+  { stop:'stowe', cat:'logistics', name:'Mountain View Campground', desc:'Your Stowe base — right on the Lamoille River. Full hookups, pool, dog park, kayak & tube rentals. Booked ✓', tag:'Booked', link:'https://www.mountainviewcamping.com/', img:'rv-campground-river', dog:true, details:{ best:'Steps from the rail trail and the river' } },
+  { stop:'stowe', cat:'emile', name:'ArborTrek Canopy Adventures — Zipline', desc:"Vermont's only world-class zipline canopy tour, 20-30 min from Stowe at Smugglers Notch. 8 ziplines, 2 sky bridges, 2 rappels covering 4,500 feet through the Green Mountain forest — 2.5-3 hrs. Repeatedly ranked top-10 in the USA by USA Today. Add the Treetop Obstacle Course (85+ elements, ages 4+) or the All-Day Adventure bundle for a full day.", tag:'Jeffersonville · 25 min', tagType:'emile', link:'https://arbortrek.com/', emile:true, details:{ best:'Book ahead — sells out on summer weekends. Minimum age 8 for zipline, 4 for obstacle course. ~$115/person for the canopy tour.', note:'1239 Edwards Rd, Jeffersonville VT. (802) 644-9300.' } },
+    { stop:'stowe', cat:'daytrip', name:'Von Trapp Family History Tour', desc:"The real Sound of Music family fled Austria in 1938 and settled in Stowe because it reminded them of home. Their descendants still run this 2,600-acre lodge. The 1.5-hr History Tour covers the true family story vs. the film liberties, heirlooms, Broadway memorabilia, and the private family cemetery. Chance of meeting an actual von Trapp family member. Non-guests pay a tour fee.", tag:'Stowe · Unique', tagType:'maggie', link:'https://www.vontrappresort.com/tours.htm', maggie:true, rain:true, details:{ best:'Genuinely irreplaceable — a living WWII escape story, not a museum exhibit', note:'Book ahead: 802-253-5769. Non-hotel guests pay a tour fee.' } },
+  { stop:'stowe', cat:'daytrip', name:'Northeast Kingdom — Lake Willoughby & Hill Farmstead', desc:"Vermont's most dramatic glacial lake — steep fjord-like cliffs plunge into 320-ft-deep water framed by Mt. Hor and Mt. Pisgah. It looks Norwegian. 75 min from Stowe. Pair with Hill Farmstead Brewery in Greensboro Bend (voted #1 brewery in the world by RateBeer five times). Kingdom Trails MTB is 30 min from the lake if Emile wants a bonus ride.", tag:'Northeast Kingdom · 75 min', link:'https://vermontexplored.com/things-to-do-northeast-kingdom-in-vermont/', dog:true, details:{ best:'August is peak swimming season — water is actually warm. One of the most strikingly beautiful lakes in New England.', note:'Hill Farmstead: 403 Hill Rd, Greensboro Bend VT. Download directions — almost no cell service. Kingdom Trails MTB pass required on-site.' } },
+    { stop:'stowe', cat:'daytrip', name:'Ben & Jerry\'s Factory', desc:'The classic Waterbury factory tour — every half hour, free samples, Flavor Graveyard outside (dogs welcome there).', tag:'Waterbury', link:'https://www.benjerry.com/waterbury', img:'ice-cream-factory', dog:true, rain:true, emile:true, details:{ best:'Book online, fills up on rainy days' } },
+  { stop:'stowe', cat:'daytrip', name:'Cold Hollow Cider Mill', desc:'Fresh-pressed cider and famous cider donuts, right on Route 100. An easy, tasty stop.', tag:'Waterbury', link:gsearch('Cold Hollow Cider Mill Waterbury Vermont'), img:'cider-mill-apples', dog:false, rain:true, details:{ best:'Get the warm cider donuts' } },
+  { stop:'stowe', cat:'daytrip', name:'Hartshorn Farm — U-Pick Berries', desc:'Organic blueberries, raspberries and strawberries on Route 100 in Waitsfield, 20 min south of Stowe. Open dawn to dark, Mon–Sun. August is peak blueberry season.', tag:'Waitsfield · 20 min', link:gsearch('Hartshorn Farm Waitsfield Vermont u-pick blueberries'), img:'u-pick-blueberry-farm-vermont', dog:true, details:{ best:'August is blueberry peak — perfect timing', note:'54 Quarry Rd, Waitsfield; call ahead 802-279-8054' } },
+  { stop:'stowe', cat:'daytrip', name:'Snow Farm Vineyard', desc:"One of Vermont's most picturesque wineries in South Hero on Lake Champlain — panoramic island views, cold-climate wines including Vidal Blanc and Naked Mermaid rosé. Pair with the Burlington day trip.", tag:'South Hero · Lake Champlain', link:gsearch('Snow Farm Vineyard South Hero Vermont'), img:'vermont-vineyard-lake-champlain', dog:false, maggie:true, details:{ best:'Combine with the Burlington waterfront day', note:'About 1 hr from Stowe via I-89; tastings 7 days' } },
+  { stop:'stowe', cat:'shops', name:'Ranch Camp', desc:'Full-service bike shop, rentals, demos, plus a fast-casual eatery and taproom — right on the Cady Hill trailhead. Your MTB pit stop.', tag:'Stowe · For Salim', link:gsearch('Ranch Camp Stowe Vermont bike shop'), img:'bike-shop', dog:true, details:{ best:'Grab gear or a demo, then ride straight out the door', note:'Bike shop open 7 days; restaurant closed Thursdays' } },
+  { stop:'stowe', cat:'shops', name:'The Fly Rod Shop (retail)', desc:'Beyond guiding, the region\'s best-stocked fly shop — rods, reels, local fly selection and licenses. Worth a browse even between trips.', tag:'Stowe · For Salim', link:'https://www.flyrodshop.com/', img:'fly-shop-rods', dog:false, details:{ best:'Stock up on local patterns for the Lamoille' } },
+  { stop:'stowe', cat:'shops', name:'Umiak Outdoor Outfitters', desc:'Vermont\'s leading paddle-sports shop — canoe/kayak/SUP sales and rentals, plus outdoor gear. Good all-around outfitter.', tag:'Stowe · Outdoor', link:gsearch('Umiak Outdoor Outfitters Stowe Vermont'), img:'outdoor-gear-shop', dog:false, details:{ best:'Rentals and gear if you want to paddle the reservoir' } },
+  { stop:'stowe', cat:'shops', name:'Stowe Mercantile', desc:'Classic Main Street general store — Vermont foods, maple, and a women\'s clothing boutique upstairs. A fun browse for Maggie.', tag:'Stowe · For Maggie', tagType:'maggie', link:gsearch('Stowe Mercantile Vermont'), img:'general-store-vermont', dog:false, rain:true, maggie:true, details:{ best:'Boutique upstairs, local treats downstairs' } },
+  { stop:'stowe', cat:'shops', name:'Remarkable Things at Stowe Craft', desc:'One of the best-merchandised gift shops in the East — art, jewelry, home furnishings, handmade goods. A standout for Maggie.', tag:'Stowe · For Maggie', tagType:'maggie', link:gsearch('Remarkable Things Stowe Craft Vermont'), img:'craft-gift-shop', dog:false, rain:true, maggie:true, details:{ best:'Unique art and jewelry, not tourist kitsch' } },
+  { stop:'stowe', cat:'shops', name:'BunyaBunya', desc:'A cool women\'s clothing store and art space in Stowe blending fashion and local artistry. A more contemporary boutique.', tag:'Stowe · For Maggie', tagType:'maggie', link:gsearch('BunyaBunya Stowe Vermont clothing'), img:'clothing-boutique', dog:false, rain:true, maggie:true, details:{ best:'Contemporary style, local art' } },
+  { stop:'stowe', cat:'shops', name:'Bear Pond Books', desc:'The state\'s 2nd-largest independent bookstore, in the historic Depot Building — fiction, kids\' books, puzzles, cards. Great rainy-day browse.', tag:'Stowe · Family', link:'https://stowebooks.com/', img:'independent-bookstore', dog:true, rain:true, details:{ best:'Something for everyone, including Emile', note:'Dog-friendly — meet Tucker the shop dog' } },
+  { stop:'stowe', cat:'shops', name:'Vermont Gaming Academy', desc:'Video-game shop with titles from Atari to modern consoles, plus a gaming lounge — a fun stop for Emile. In the Burlington-Stowe corridor.', tag:'Near Stowe · For Emile', tagType:'emile', link:gsearch('Vermont Gaming Academy video games'), img:'video-game-store', dog:false, rain:true, emile:true, details:{ best:'Retro-to-modern video games and a play lounge' } },
+
+  // ===== SHELBURNE NH =====
+  { stop:'shelburne', cat:'mtb', name:'Coös Trails — Pineside', desc:'30+ miles built by the Coös Cycling Club. Pineside is the MTB hub — flowy "downcountry" to black-diamond descents like Howie Roll.', tag:'Gorham NH', link:'https://www.trailforks.com/region/coos-trails-14961/', img:'new-hampshire-mountain-bike', dog:false, details:{ best:'The surprise standout of the trip', note:'Wed evening free group rides meet at Moose Brook 5:30pm' } },
+  { stop:'shelburne', cat:'mtb', name:'Moose Brook State Park trails', desc:'Part of the Coös network — flowing singletrack and the excellent Borderline Trail with wooden bridges and bank turns.', tag:'Gorham NH', link:'https://www.nhstateparks.org/visit/state-parks/moose-brook-state-park', img:'forest-bike-trail-bridge', dog:true, details:{ best:'Good mid-level flow riding' } },
+  { stop:'shelburne', cat:'fishing', name:'Androscoggin River', desc:'Grand-slam right behind camp — rainbow, brown & brook trout plus landlocked salmon. Fish early AM in August; water warms midday. Alder hatch is June/July so expect nymphing and streamers in August, not dry flies — still excellent fishing.', tag:'Shelburne NH', link:gsearch('Androscoggin River fly fishing New Hampshire'), img:'androscoggin-river-fly-fishing', dog:true, details:{ best:'Walk to the water from Timberland\'s Riverwalk trail', note:'August = nymphs and streamers. Fish the riffles early AM before temps climb' } },
+  { stop:'shelburne', cat:'fishing', name:"Dan's Fly Shop & Guide Service", desc:'The real local fly shop in Gorham — all flies hand-tied in-shop, guides the Andro and White Mountain mountain streams for trout and smallmouth. Your first call for local intel.', tag:'Gorham NH', link:'https://dansflyshop.net/', img:'fly-shop-rods', dog:false, details:{ best:'Local hand-tied flies + guided Andro trips', access:'26 Spring Rd, Gorham NH', note:'Also fishes Wild River, Peabody River and Ellis River — gin-clear mountain streams with visible trout' } },
+  { stop:'shelburne', cat:'fishing', name:'White Mountain Anglers', desc:'Mason grew up fishing the Andro in Shelburne — literally your backyard. Registered NH guide specializing in the Androscoggin watershed. As local as it gets.', tag:'Shelburne NH', link:'https://whitemountainanglers.com/', img:'fishing-guide-river', dog:false, details:{ best:'Book a guided morning on the Andro — Mason fished these banks as a kid', note:'Raised in the valley, knows every pool and riffle' } },
+  { stop:'shelburne', cat:'fishing', name:'Hill Country Guides', desc:'Licensed NH guide Nate Hill runs the Andro grand slam — brook, brown, rainbow, landlocked salmon, smallmouth and fallfish in one day. August-specific nymphing and streamer techniques.', tag:'Gorham NH', link:'https://www.whitemountainflyfishing.com/', img:'androscoggin-grand-slam', dog:false, details:{ best:'The grand-slam guide — perfect multi-technique August trip', note:'Caddis, streamers, nymphs and spinner falls all in one day' } },
+  { stop:'shelburne', cat:'hiking', name:'Glen Ellis Falls', desc:'The easiest big-payoff hike in the area — a 0.3-mile walk through an underpass to a stunning 64-ft waterfall on the Ellis River. In and out in 30 minutes. Dogs on leash.', tag:'Pinkham Notch · 20 min', link:'https://www.alltrails.com/trail/us/new-hampshire/glen-ellis-falls-trail', img:'glen-ellis-waterfall-nh', dog:true, details:{ best:'Perfect quick morning or afternoon hike — combine with Wildcat gondola or Mt. Washington', note:'$5 day-use parking fee. 80-90 stone stairs down to the falls — slippery when wet' } },
+  { stop:'shelburne', cat:'hiking', name:'Peabody Brook Trail — Giant Falls', desc:'A 3-mile out-and-back along Peabody Brook from Shelburne to Giant Falls, a dramatic two-part cascade. Right in your backyard — trailhead is minutes from Timberland.', tag:'Shelburne NH · Near camp', link:'https://www.alltrails.com/trail/us/new-hampshire/peabody-brook-trail', img:'cascade-waterfall-nh-brook', dog:true, details:{ best:'The closest real hike to camp — easy stream-side walk', note:'Also passes Shelburne Basins, a series of pools and ledges' } },
+  { stop:'shelburne', cat:'hiking', name:"Diana's Baths", desc:"A series of cascading waterfalls and wading pools on Lucy Brook — 1.2 miles round-trip, easy and very popular. Originally a water-powered sawmill in the 1860s. Dogs on leash.", tag:'North Conway · 35 min', link:'https://www.alltrails.com/trail/us/new-hampshire/dianas-baths', img:'dianas-baths-waterfall-nh', dog:true, details:{ best:'Great swimming in August when water is lower', note:'$3 national forest day-use fee. Can scramble up to higher pools but gets technical' } },
+  { stop:'shelburne', cat:'hiking', name:"Lowe's Bald Spot", desc:'A short, low-elevation hike with surprisingly good views of Mt. Washington without the crowds — a locals quiet favorite. Under 3 miles round-trip.', tag:'Gorham NH · Near camp', link:gsearch("Lowe's Bald Spot hike Gorham NH"), img:'white-mountains-viewpoint', dog:true, details:{ best:'Great views of the Presidential Range without the effort', note:'Start from the Appalachia trailhead on Rt 2 — easy to bolt on after fishing' } },
+  { stop:'shelburne', cat:'hiking', name:'Presidential Range Rail Trail', desc:'A flat, easy rail trail running along the Androscoggin River between Gorham and Shelburne — perfect for a morning walk with Luna or a shake-out stroll.', tag:'Gorham NH', link:gsearch('Presidential Range Rail Trail Gorham NH'), img:'rail-trail-river-nh', dog:true, details:{ best:'Flat, no-elevation-gain walk right from town', note:'Great Luna walk — follows the river the whole way' } },
+  { stop:'shelburne', cat:'hiking', name:'Imp Trail Loop', desc:'One of the best moderate White Mountain hikes — 8.5 miles to a north-facing cliff with Presidential Range views. Dogs on leash.', tag:'Shelburne NH', link:'https://www.alltrails.com/trail/us/new-hampshire/imp-trail-loop', img:'white-mountains-hiking', dog:true, details:{ best:'A proper day hike with a payoff view' } },
+  { stop:'shelburne', cat:'hiking', name:'Mt. Washington Auto Road', desc:'Drive to the summit of the Northeast\'s highest peak — spectacular on a clear August day. Dogs welcome in the car.', tag:'Gorham NH', link:'https://www.mt-washington.com/', img:'mount-washington-summit', dog:true, details:{ best:'Check for late-open sunset drive evenings', note:'Dogs must be leashed outside the vehicle' } },
+  { stop:'shelburne', cat:'food', name:'The Public House Eatery', desc:'The local go-to at 245 Main St in Gorham — gourmet burgers, pizzas, gluten-free options and cold beer. Casual and close to camp.', tag:'Gorham NH', tagType:'food', link:'https://androscogginvalleychamber.com/business-directory/the-public-house-eatery/', img:'gastropub-dinner', dog:false, details:{ best:'Reliable weeknight dinner', phone:'603-915-9209', note:'Open 7 nights 4–8pm; dine-in, takeout or online order' } },
+  { stop:'shelburne', cat:'food', name:'Big Day Brewing', desc:'Gorham craft brewery with creative food and live music on weekends. A relaxed evening out.', tag:'Gorham NH', tagType:'food', link:gsearch('Big Day Brewing Gorham New Hampshire'), img:'craft-brewery-taproom', dog:false, details:{ best:'Weekend live music' } },
+  { stop:'shelburne', cat:'food', name:"May Kelly's Cottage", desc:"Consistently called the best restaurant in North Conway — traditionally styled Irish pub with cozy interior, Guinness on tap, fish & chips, shepherd's pie and meatloaf. A local institution.", tag:'North Conway · 35 min', tagType:'food', link:gsearch("May Kelly's Cottage North Conway NH"), img:'irish-pub-dinner', dog:false, details:{ best:'Best sit-down dinner near camp — arrive early or expect a wait', note:'A legitimate local favorite, not a tourist trap' } },
+  { stop:'shelburne', cat:'food', name:"Vito Marcello's Italian Bistro", desc:'Local favorite for a proper dinner in North Conway — Italian classics, romantic vibe, reservations recommended. The spot for a nicer night out.', tag:'North Conway · 35 min', tagType:'food', link:gsearch("Vito Marcello's Italian Bistro North Conway NH"), img:'italian-bistro-dinner', dog:false, book:true, details:{ best:'Most romantic dinner option in the area', note:'Reservations strongly recommended in August' } },
+  { stop:'shelburne', cat:'food', name:"Peach's Restaurant", desc:"North Conway's beloved breakfast spot — pancakes, homemade pastries, outdoor seating. Arrive before 8am or expect a line. Cash-friendly local institution.", tag:'North Conway · 35 min', tagType:'food', link:gsearch("Peach's Restaurant North Conway NH breakfast"), img:'breakfast-diner-pancakes', dog:false, details:{ best:'Best breakfast in the area — worth the wait', note:'Opens 8am, gets packed fast — go early' } },
+  { stop:'shelburne', cat:'maggie', name:'North Conway', desc:'A full resort town 35 min south — L.L.Bean outlet, Settlers Green outlet village, restaurants and a charming village.', tag:'35 min south', tagType:'maggie', link:gsearch('North Conway New Hampshire visitor guide'), img:'north-conway-village', dog:false, rain:true, maggie:true, details:{ best:'Great shopping-and-lunch day trip' } },
+  { stop:'shelburne', cat:'maggie', name:'Wildcat Mountain Gondola', desc:'Scenic summer gondola with Presidential Range views, 15 min from Shelburne. Easy and spectacular.', tag:'Pinkham Notch', tagType:'maggie', link:gsearch('Wildcat Mountain gondola summer New Hampshire'), img:'mountain-gondola-fall', dog:false, maggie:true, details:{ best:'Big views with no hiking required' } },
+  { stop:'shelburne', cat:'emile', name:'Great Glen Trails', desc:'Outdoor center at the base of Mt. Washington — biking, adventure activities, gear rentals. Teen-friendly and active.', tag:'Gorham NH', tagType:'emile', link:gsearch('Great Glen Trails Outdoor Center Gorham NH'), img:'outdoor-adventure-center', dog:true, emile:true, details:{ best:'Active day for Emile', note:'Dogs welcome leashed for hiking here too' } },
+  { stop:'shelburne', cat:'emile', name:'Northern Extremes / ATV rentals', desc:'The Ride the Wilds ATV trail system runs right through Gorham — a genuine North Country teen thrill.', tag:'Gorham NH', tagType:'emile', link:gsearch('ATV rentals Ride the Wilds Gorham New Hampshire'), img:'atv-trail-riding', dog:false, emile:true, details:{ best:'ATV riding is huge up here' } },
+  { stop:'shelburne', cat:'emile', name:'Gorham Moose Tours', desc:'Evening moose-spotting van tours (7–10pm) run by Gorham Parks & Rec, mostly along the Androscoggin. One of the highest moose densities in the US.', tag:'Gorham NH', tagType:'emile', link:gsearch('Gorham NH moose tours parks recreation'), img:'moose-wildlife', dog:false, emile:true, details:{ best:'A dusk family highlight', note:'3-hour tour in a 14-passenger van — book through the town rec dept' } },
+  { stop:'shelburne', cat:'hiking', name:'Shelburne Basins — Hidden Swimming Holes', desc:"A series of pools and ledges on a tributary right in the town of Shelburne — similar to Diana's Baths but virtually unknown to visitors. Under 2 miles from Timberland Campground. Easy walk through woods to sculpted granite pools.", tag:'Shelburne NH · Near camp', link:gsearch('Shelburne Basins New Hampshire swimming holes'), dog:true, details:{ best:'Essentially your backyard — start early before locals arrive', note:'Trailhead on US Route 2 near camp; water levels vary by season, best after rain' } },
+  { stop:'shelburne', cat:'daytrip', name:'Mt. Washington Cog Railway', desc:"The world's first mountain-climbing cog railway (1869) climbs to the 6,288-ft summit on a 37% grade — steeper than anything in Switzerland. Views span multiple states and Quebec on a clear day. About 45 min from Shelburne. Note: no dogs, so plan accordingly. The Auto Road is the Luna-friendly alternative.", tag:'Bretton Woods · 45 min', link:'https://www.thecog.com/', rain:false, details:{ best:"Wait to book until 2-3 days out — summit weather changes drastically and clouds can ruin the whole experience", note:'~$80/adult; sells out in summer. No dogs allowed. Consider this vs. the Auto Road — you cannot really do both in one day.' } },
+    { stop:'shelburne', cat:'emile', name:'White Mountain ATV Tours — Gorham', desc:"Guided 3-hr UTV tours departing right from 447 Main St in Gorham — 5 minutes from camp. Ride 30-40 miles of Jericho Mountain State Park trails and the Ride the Wilds network (one of the largest ATV trail systems in the Northeast) with a local guide handling navigation. Also offer self-guided rentals if you want to explore at your own pace. Evening moose/wildlife UTV tours available.", tag:'Gorham · 5 min from camp', tagType:'emile', link:'https://whitemtatvrental.com/', emile:true, details:{ best:'The guided moose evening tour is a standout — combines ATV riding with serious moose habitat at dusk', note:'447 Main St, Gorham NH. Book ahead in summer — popular with families.' } },
+  { stop:'shelburne', cat:'emile', name:'Alpine Adventures — Zipline & Off-Road Safari', desc:"New England's first, longest, highest and fastest zipline operation in Lincoln NH (55 min from Shelburne). The SkyRider hits 60 MPH across a 1,500-ft ravine 240 ft above the forest floor. Also runs Off-Road Safari Tours in 6-wheel Pinzgauer Swiss Army vehicles through 300 private mountain acres — combines extreme off-roading with panoramic Presidential Range views.", tag:'Lincoln · 55 min', tagType:'emile', link:'https://alpinezipline.com/', emile:true, details:{ best:'The SkyRider is the most extreme zipline in New England — one of the fastest in the country. The Pinzgauer off-road Safari is a totally different and equally wild experience.', note:'41 Main St, Lincoln NH. (603) 745-9911. Book well ahead for summer weekends.' } },
+    { stop:'shelburne', cat:'daytrip', name:'Alpine Garden Winery', desc:'A boutique winery in Bartlett (40 min from Shelburne) growing grapes and apples on-site, producing natural wines and ciders. Open Wed–Sun. A scenic White Mountains wine stop.', tag:'Bartlett · 40 min', link:gsearch('Alpine Garden Winery Bartlett NH'), img:'new-hampshire-boutique-winery', dog:false, maggie:true, details:{ best:'Combine with North Conway shopping day', note:'1257 US-302, Bartlett NH — natural wines and ciders from on-site fruit' } },
+  { stop:'shelburne', cat:'daytrip', name:'White Mountain Winery', desc:'A North Conway vineyard known for lower-sulfite wines, staffed by the owners and their dogs. Red, white and fruit wines with a relaxed, personal tasting experience.', tag:'North Conway · 35 min', link:gsearch('White Mountain Winery North Conway NH'), img:'white-mountains-winery-nh', dog:true, maggie:true, details:{ best:'Casual and personal — the owners pour and talk you through the wines', note:'2724 White Mountain Highway, North Conway; Wed–Sun' } },
+  { stop:'shelburne', cat:'maggie', name:'Settlers Green Outlets', desc:"North Conway's major outlet village — 60+ stores including L.L.Bean, Patagonia, Eddie Bauer, Cole Haan and more. 35 min from camp. The rainy-day shopping trip.", tag:'North Conway · 35 min', tagType:'maggie', link:gsearch('Settlers Green Outlets North Conway NH'), img:'outlet-shopping-village', dog:false, rain:true, maggie:true, details:{ best:'Combine with May Kelly\'s for a full North Conway day', note:'Also Rugged Mill outdoor retailer nearby for outdoor apparel' } },
+  { stop:'shelburne', cat:'emile', name:'Kahuna Laguna Indoor Water Park', desc:"Northern New England's first indoor water park at Birchmont Resort — water slides, wave pool and splash zones. The ultimate White Mountains rainy-day for Emile.", tag:'North Conway · 35 min', tagType:'emile', link:gsearch('Kahuna Laguna indoor water park North Conway NH'), img:'indoor-water-park', dog:false, rain:true, emile:true, details:{ best:'The rainy-day teen win if the weather is bad', note:'Book ahead in August — fills up on rainy days fast' } },
+  { stop:'shelburne', cat:'emile', name:'Conway Scenic Railroad', desc:'Historic 1874 train station in North Conway Village with vintage rail excursions through the White Mountains. Cozy and fun in the rain — dome car has 180-degree views.', tag:'North Conway · 35 min', tagType:'emile', link:gsearch('Conway Scenic Railroad North Conway NH'), img:'vintage-scenic-railroad', dog:false, rain:true, emile:true, details:{ best:'Surprisingly great rainy-day activity for all ages', note:'Multiple trip lengths; dome car option is worth the upgrade' } },
+  { stop:'shelburne', cat:'logistics', name:'Timberland Campground', desc:'Your Shelburne base at 809 US-2 — full hookups, heated pool, pirate-ship playground, and a Riverwalk trail to the Androscoggin. Booked ✓', tag:'Booked', link:'https://timberlandcampgroundnh.com/', img:'nh-campground', dog:true, details:{ phone:'603-466-3872', note:'Family-owned (Megan & Scott); sites a bit close with some road noise — fine for 3 nights. Last tax-free stop before Maine' } },
+
+  // ===== ACADIA =====
+  { stop:'acadia', cat:'mtb', name:'Carriage Roads', desc:'45 miles of car-free crushed-rock roads through the mountains, past Rockefeller\'s stone bridges. The big ride: Witch Hole–Eagle Lake loop (29 mi).', tag:'Acadia', link:'https://www.nps.gov/acad/planyourvisit/carriageroads.htm', img:'acadia-carriage-road-bike', dog:true, details:{ best:'No singletrack in the park — but this is world-class gravel', note:'Island Explorer bike shuttle skips the road section to Eagle Lake' } },
+  { stop:'acadia', cat:'mtb', name:'Down East Sunrise Trail', desc:'An 87-mile gravel multi-use trail from Ellsworth to Pembroke — a dedicated gravel/hardpack day outside the park.', tag:'Near Acadia', link:'https://www.traillink.com/trail/down-east-sunrise-trail/', img:'gravel-bike-trail', dog:true, details:{ best:'For a longer gravel push' } },
+  { stop:'acadia', cat:'fishing', name:'Fish Acadia — bluefin tuna', desc:'Offshore giant bluefin charters out of Northeast Harbor. August is peak season — the big fishing day of the trip.', tag:'Northeast Harbor', tagType:'fishing', link:gsearch('Fish Acadia bluefin tuna charter Northeast Harbor Maine'), img:'bluefin-tuna-fishing', dog:false, book:true, details:{ best:'Book well ahead — August fills fast', note:'400–800 lb fish; an all-day, bucket-list trip' } },
+  { stop:'acadia', cat:'fishing', name:'Acadian Boat Tours', desc:'3–4 hour inshore trips in Frenchman Bay for mackerel, pollock, cod & redfish. No license needed — great for a half-day.', tag:'Bar Harbor', tagType:'fishing', link:gsearch('Acadian Boat Tours Bar Harbor Maine fishing'), img:'maine-fishing-boat', dog:false, details:{ best:'The relaxed option Maggie could join', phone:'207-801-2300' } },
+  { stop:'acadia', cat:'hiking', name:'Precipice Trail', desc:'Acadia\'s most extreme hike — iron rungs, ladders and narrow ledges up a sheer cliff on Champlain Mtn. Not for the faint of heart.', tag:'Acadia', link:'https://www.nps.gov/thingstodo/hike-the-precipice-trail.htm', img:'precipice-trail-cliff', dog:false, details:{ best:'The most technical scramble in the park', note:'One-way ascent only. No dogs. Closes for peregrine nesting — check status' } },
+  { stop:'acadia', cat:'hiking', name:'Beehive Loop', desc:'"Maine\'s via ferrata" — iron rungs and ledges above Sand Beach. Similar to Precipice but tamer. Pairs with a beach afternoon.', tag:'Acadia', link:'https://www.nps.gov/thingstodo/hike-the-beehive.htm', img:'beehive-trail-acadia', dog:false, details:{ best:'Warm up here before Precipice', note:'No dogs. Do it clockwise, up the face and down the back' } },
+  { stop:'acadia', cat:'hiking', name:'Jordan Pond Path', desc:'Easy 3.4-mile loop with the iconic Bubbles view. End at Jordan Pond House for popovers. Dogs on leash.', tag:'Acadia', link:'https://www.nps.gov/thingstodo/walk-around-jordan-pond.htm', img:'jordan-pond-bubbles', dog:true, details:{ best:'The classic Acadia photo + popovers' } },
+  { stop:'acadia', cat:'hiking', name:'Cadillac North Ridge (sunrise)', desc:'4.4-mi exposed granite ridge to the highest point on the Atlantic coast. Do it pre-dawn for the first US sunrise. Dogs OK.', tag:'Acadia', link:'https://www.nps.gov/thingstodo/hike-cadillac-north-ridge-trail.htm', img:'cadillac-mountain-sunrise', dog:true, details:{ best:'Take the Island Explorer to the trailhead pre-dawn', note:'Driving up needs a Recreation.gov reservation — book early' } },
+  { stop:'acadia', cat:'hiking', name:'Ocean Path', desc:'The best easy walk in Acadia — a flat 4.5-mile path along the pink granite coast from Sand Beach to Otter Cliffs, with Thunder Hole along the way. Dogs on leash. Take the Island Explorer back.', tag:'Acadia', link:'https://www.nps.gov/acad/planyourvisit/ocean-path.htm', img:'acadia-ocean-path-coastline', dog:true, details:{ best:'Hit Thunder Hole at mid-to-high tide for the dramatic sound and spray', note:'Park at Sand Beach and take the Island Explorer back to avoid backtracking' } },
+  { stop:'acadia', cat:'hiking', name:'Ship Harbor Trail', desc:"A 1.3-mile figure-eight loop on the quiet southwest side of the island — moss-laden spruce forest to pink granite ledges at the harbor's edge. Easy, peaceful, great for tidepool exploring. Dogs on leash.", tag:'Acadia · Southwest Harbor', link:'https://www.alltrails.com/trail/us/maine/ship-harbor-trail', img:'acadia-ship-harbor-trail', dog:true, details:{ best:'The quiet side of the island — much less crowded than the main loop road', note:'Go at low tide to explore the tidal pools at the harbor edge' } },
+  { stop:'acadia', cat:'hiking', name:'Bar Island Trail', desc:'Walk across a gravel bar exposed at low tide to reach Bar Island, then hike to open ledges with views over Bar Harbor and Frenchman Bay. 1.9 miles. Dogs on leash.', tag:'Bar Harbor', link:'https://www.alltrails.com/trail/us/maine/bar-island-trail', img:'acadia-bar-island-bar-harbor', dog:true, details:{ best:'A magical tidal hike right from Bar Harbor — check tide tables first', note:'You have 1.5 hours before and after low tide. Miss it and you wait 9 hours for the bar to re-emerge' } },
+  { stop:'acadia', cat:'hiking', name:'Jesup Path & Hemlock Loop', desc:'A flat 1.7-mile boardwalk trail through birch and hemlock forest and the Great Meadow — the most peaceful, easy walk in the park. Perfect for Luna. Dogs on leash.', tag:'Acadia', link:'https://www.alltrails.com/trail/us/maine/the-jesup-path', img:'acadia-hemlock-boardwalk-trail', dog:true, details:{ best:'Best dog-friendly easy walk in the park', note:'Interpretive panels, benches, and a shaded forest feel throughout' } },
+  { stop:'acadia', cat:'hiking', name:'Flying Mountain Trail', desc:"A 1.5-mile loop with a short summit and stunning views of Somes Sound and Northeast Harbor — the best easy summit in Acadia. Dogs on leash but not NPS-recommended due to some scrambling.", tag:'Southwest Harbor', link:'https://www.alltrails.com/trail/us/maine/flying-mountain-trail', img:'acadia-flying-mountain-somes-sound', dog:true, details:{ best:'Go counterclockwise — hit the summit first, then descend to Valley Cove (a hidden rocky beach)', note:'Trailhead at 96 Fernald Point Rd, Southwest Harbor. Small parking lot' } },
+  { stop:'acadia', cat:'hiking', name:'Gorham Mountain Trail', desc:'A 3-mile moderate loop with excellent coastal views — a step up from the easy walks, great for days when you want more than a stroll but less than Precipice. Dogs on leash.', tag:'Acadia', link:'https://www.alltrails.com/trail/us/maine/gorham-mountain-trail', img:'acadia-gorham-mountain-view', dog:true, details:{ best:'Best moderate hike with ocean views', note:'600 ft elevation gain; some rocky sections but very manageable' } },
+  { stop:'acadia', cat:'water', name:'Sea kayaking Frenchman Bay', desc:'Guided sea kayak tours off the Bar Harbor coast — a completely different way to see Acadia\'s shoreline.', tag:'Bar Harbor', link:gsearch('Acadia Outfitters sea kayaking Bar Harbor Maine'), img:'sea-kayaking-maine', dog:false, details:{ best:'A great half-day on the water' } },
+  { stop:'acadia', cat:'food', name:'Havana', desc:'The best restaurant in Bar Harbor — Latin-influenced fine dining, creative and consistently excellent.', tag:'Bar Harbor', tagType:'food', link:gsearch('Havana restaurant Bar Harbor Maine'), img:'fine-dining-plate', dog:false, book:true, details:{ best:'Book well ahead for your nice night out' } },
+  { stop:'acadia', cat:'food', name:'Rose Eden Lobster', desc:'The local\'s lobster shack — takeout only, picnic tables, and they deliver right to campgrounds including Mt Desert Narrows.', tag:'Bar Harbor', tagType:'food', link:'https://rosedenlobster.com/', img:'maine-lobster-shack', dog:true, details:{ best:'Delivered lobster at camp — the move' } },
+  { stop:'acadia', cat:'food', name:'Jordan Pond House', desc:'Famous popovers with a Bubbles view. A rite of passage — go for a late lunch after the pond loop.', tag:'Acadia', tagType:'food', link:gsearch('Jordan Pond House Acadia popovers'), img:'popovers-tea', dog:true, details:{ best:'Popovers on the lawn' } },
+  { stop:'acadia', cat:'food', name:'Atlantic Brewing Company', desc:'Maine\'s oldest craft brewery — tours, tastings and outdoor seating in Bar Harbor.', tag:'Bar Harbor', tagType:'food', link:gsearch('Atlantic Brewing Company Bar Harbor Maine'), img:'maine-brewery', dog:true, rain:true, details:{ best:'Relaxed afternoon tasting' } },
+  { stop:'acadia', cat:'maggie', name:'Shore Path', desc:'Easy 1.7-mi walk from downtown along the rocky shoreline with Frenchman Bay views. Dog-friendly and lovely.', tag:'Bar Harbor', tagType:'maggie', link:gsearch('Bar Harbor Shore Path Maine'), img:'bar-harbor-shore-path', dog:true, maggie:true, details:{ best:'Perfect morning stroll' } },
+  { stop:'acadia', cat:'maggie', name:'Whale watching & scenic cruises', desc:'Puffin tours, lighthouse cruises and sunset sails on Frenchman Bay — a great half-day for Maggie.', tag:'Bar Harbor', tagType:'maggie', link:gsearch('Acadian Boat Tours Bar Harbor Maine fishing'), img:'whale-watching-boat', dog:false, maggie:true, details:{ best:'Whales, puffins and lighthouses' } },
+  { stop:'acadia', cat:'emile', name:'Wild Acadia Fun Park', desc:'Go-karts, mini golf, 800-ft zipline, aerial ropes course, sling-shot trampoline, waterslides, 32-ft climbing wall and arcade. Day passes available — no overnight stay required.', tag:'Trenton', tagType:'emile', link:gsearch('Wild Acadia Fun Park Trenton Maine'), img:'aerial-ropes-course-zipline', dog:false, rain:false, emile:true, details:{ best:'The big teen-fun day — right on the way in from the mainland' } },
+  { stop:'acadia', cat:'emile', name:'Pirate\'s Cove Adventure Golf', desc:'36 holes of pirate-themed mini golf — well-maintained and genuinely fun for teens and adults.', tag:'Bar Harbor', tagType:'emile', link:'https://www.piratescove.net/location/bar-harbor-me/', img:'pirate-mini-golf', dog:false, emile:true, details:{ best:'Two full 18-hole courses' } },
+  { stop:'acadia', cat:'emile', name:'Bar Harbor Ghost Tours', desc:'Lantern-led walking tours to the town\'s haunted sites with Wabanaki spirit tales — a fun, spooky evening for teens.', tag:'Bar Harbor', tagType:'emile', link:gsearch('Bar Harbor Ghost Tours Maine'), img:'lantern-ghost-tour', dog:false, emile:true, details:{ best:'Atmospheric after-dinner activity' } },
+  { stop:'acadia', cat:'logistics', name:'Mt Desert Narrows', desc:'Your Acadia base — right on the water, 10 min from Bar Harbor, full hookups, heated pool, kayak rentals, Island Explorer stop. Booked ✓', tag:'Booked', link:'https://thousandtrails.com/maine/mt-desert-narrows-camping-resort', img:'oceanfront-rv-park', dog:true, details:{ phone:'207-288-4782', note:'Request a confirmed level site; bring a water filter for drinking' } },
+  { stop:'acadia', cat:'food', name:'Islesford Dock Restaurant', desc:"Consistently called the best food in the Acadia region — and you have to take a boat to get there. The Beal & Bunker mail boat runs from Northeast Harbor to Little Cranberry Island (pop. ~50 year-round). You have lunch or dinner on the dock, then take the boat back. The kind of meal you remember for years. Reserve ahead.", tag:'Little Cranberry Island · boat', tagType:'food', link:gsearch('Islesford Dock Restaurant Little Cranberry Island Maine reservation'), maggie:true, details:{ best:'The ferry ride plus the remote island setting make this a top memory of the trip — not just a meal', note:'Beal & Bunker ferry from Northeast Harbor town dock. Check schedule and reserve the restaurant before you go.' } },
+  { stop:'acadia', cat:'daytrip', name:'Acadia Night Sky & Milky Way', desc:"Acadia is one of the last dark-sky areas in the entire Northeast. On a clear moonless night the Milky Way is visible from Cadillac Mountain summit or Otter Cliffs with startling clarity. Purely opportunistic — check the forecast during your Aug 7-12 window.", tag:'Acadia · clear night only', link:gsearch('Acadia National Park night sky Milky Way photography'), details:{ best:'Otter Cliffs or Cadillac summit. New moon Aug 8-12, 2026 — perfect timing if skies cooperate', note:'Check the moon phase and cloud forecast. No special equipment needed — just clear skies and a blanket.' } },
+  { stop:'acadia', cat:'daytrip', name:'Castine — #1 Small Town in the Northeast', desc:"Voted the #1 Small Town in the Northeast and #3 Best Coastal Small Town in the US (2025, USA TODAY). A 400-year-old village on Penobscot Bay — French, Dutch, British, and American colonial forts, 100+ historic markers, Maine Maritime Academy's training ship often docked in harbor. Only 1 hr 15 min from Bar Harbor.", tag:'Castine · 1h 15min', tagType:'maggie', link:gsearch('Castine Maine visit historic town Penobscot Bay'), maggie:true, details:{ best:"Combine with Penobscot Marine Museum in Searsport (30 min away, on the way back) for a full history day", note:'The Wilson Museum (local history, Wabanaki culture, fossils) and Fort George are walkable from Main St.' } },
+  { stop:'acadia', cat:'daytrip', name:'Penobscot Marine Museum — Searsport', desc:"Maine's oldest maritime museum (founded 1936), 45 min from Bar Harbor on the way to Castine. Thirteen historic and modern buildings on a campus in Searsport — ship captain's homes, a 19th-century church, boat barn, sea chanteys, working exhibits. Searsport once had one in four males working as mariners.", tag:'Searsport · 45 min', tagType:'maggie', link:'https://penobscotmarinemuseum.org/', maggie:true, rain:true, details:{ best:"Open Tue-Sun 10am-5pm. Perfect add-on to a Castine day — stop here first, then continue to Castine", note:'40 E Main St, Searsport ME. 207-548-2529.' } },
+  { stop:'acadia', cat:'daytrip', name:'Rangeley Lakes — World-Class Fly Fishing', desc:"The birthplace of contemporary American fly fishing — wild native brook trout and landlocked salmon in pristine mountain lakes and rivers. Rangeley is 3.5 hrs from Bar Harbor, so this is a full dedicated fishing day or overnight. Consider Grand Lake Stream (1h 45min) as the closer, more manageable alternative.", tag:'Rangeley · 3.5 hrs', link:gsearch('Rangeley Lakes Maine fly fishing guide service'), details:{ best:"Grand Lake Stream (1h 45min) is the better bet for a day trip — world-class landlocked salmon guides, much closer", note:'Rangeley is better as an overnight. If you go, contact Rivers Edge Sports in Oquossoc: 207-864-5582' } },
+    { stop:'acadia', cat:'daytrip', name:'Moosehead Lake — Steamboat Katahdin', desc:"Maine's largest lake, 2h 15min from Bar Harbor. The anchor experience is the SS Katahdin — a 1914 steamboat built at Bath Iron Works, now the last wooden-hulled passenger vessel of its kind in Maine, running 3-4.5hr narrated cruises past Mt. Kineo and Sugar Island. The Moosehead Marine Museum is dockside. Pair with a moose watching canoe tour at dawn through Northeast Whitewater. A completely different side of Maine — vast North Woods wilderness.", tag:'Greenville · 2h 15min', tagType:'maggie', link:'https://www.katahdincruises.com/', maggie:true, details:{ best:"The Kate is a genuine maritime history artifact — Maggie would love the cruise. Aug 7 is Forest Heritage Days aboard the Katahdin (logging history cruise + working forest bus tour) — check if tickets remain.", note:'Book the Katahdin cruise in advance — popular in August. Northeast Whitewater for moose canoe tours: northeastwhitewater.com' } },
+    { stop:'acadia', cat:'daytrip', name:'Schoodic Peninsula', desc:'The mainland part of Acadia — dramatically less crowded, wild granite headlands, great for biking the park roads. 1hr 15min.', tag:'Day trip', link:'https://www.nps.gov/acad/planyourvisit/schoodic.htm', img:'schoodic-point-maine', dog:true, details:{ best:'Feels like a totally different, empty park', note:'Lunch in Winter Harbor' } },
+  { stop:'acadia', cat:'daytrip', name:'Grand Lake Stream', desc:'World-class landlocked salmon fly fishing since 1903 — the most guides of any town in Maine. 1hr 45min for a serious angling day.', tag:'Day trip', link:gsearch('Grand Lake Stream Maine fly fishing guide'), img:'grand-lake-stream-fishing', dog:false, details:{ best:'A bucket-list fly fishing day', note:'Book a guide through Weatherby\'s or Grand Lake Lodge' } },
+  { stop:'acadia', cat:'daytrip', name:'Isle au Haut', desc:'The least-visited part of Acadia — a capped-visitor island with miles of trails and a lighthouse. Ferry from Stonington.', tag:'Day trip', link:'https://www.nps.gov/acad/planyourvisit/isle-au-haut.htm', img:'maine-island-lighthouse', dog:true, details:{ best:'Truly off the beaten path', note:'Ferry schedule dictates your day' } },
+  { stop:'acadia', cat:'daytrip', name:'Bar Harbor Winery', desc:'A small craft winery right on Rt 3 outside Bar Harbor — all wines made and bottled on-site, including Maine blueberry and cranberry wine that reviewers rave about. Tasting room open Mon–Sat 12–6pm.', tag:'Bar Harbor · Rt 3', link:gsearch('Bar Harbor Winery Maine tasting room'), img:'maine-blueberry-winery', dog:false, maggie:true, rain:true, details:{ best:'The Maine blueberry wine is genuinely excellent — not what you expect', phone:'207-288-3907', note:'854 State Hwy 3, Bar Harbor — also has a café and Maine artisan products' } },
+  { stop:'acadia', cat:'daytrip', name:'Wild Blueberry picking — Downeast Maine', desc:'Downeast Maine is the heart of the wild blueberry industry — August is peak harvest season. Several U-pick operations open near Ellsworth and Machias, 45–60 min from camp.', tag:'Ellsworth area', link:gsearch('wild blueberry u-pick farm Ellsworth Maine August'), img:'maine-wild-blueberry-field', dog:true, details:{ best:'August is peak season — the timing is perfect', note:'Call ahead to confirm open days; wild blueberries are smaller and more intensely flavored than farmed' } },
+  { stop:'acadia', cat:'shops', name:'Cadillac Mountain Sports', desc:'The region\'s serious outfitter — a large Bar Harbor store with hiking, climbing, camping and outdoor apparel. Best gear shop on the island.', tag:'Bar Harbor · Outdoor', link:gsearch('Cadillac Mountain Sports Bar Harbor Maine'), img:'outdoor-outfitter-store', dog:false, rain:true, details:{ best:'Grab anything you forgot for the carriage roads or trails' } },
+  { stop:'acadia', cat:'shops', name:'Hush Boutique', desc:'Bar Harbor\'s premier women\'s boutique — contemporary clothing, artisan jewelry (Maine sea glass), and homewares. A cut above the souvenir shops.', tag:'Bar Harbor · For Maggie', tagType:'maggie', link:gsearch('Hush boutique Bar Harbor Maine'), img:'coastal-boutique', dog:false, rain:true, maggie:true, details:{ best:'53 Main St, Bayside Landing — cool, contemporary style' } },
+  { stop:'acadia', cat:'shops', name:'Island Artisans', desc:'Gallery-style shop of Maine-made fine craft — jewelry, textiles, pottery, woodwork, each labeled by the maker. A special-gift stop for Maggie.', tag:'Bar Harbor · For Maggie', tagType:'maggie', link:gsearch('Island Artisans Bar Harbor Maine'), img:'artisan-craft-gallery', dog:false, rain:true, maggie:true, details:{ best:'Handmade Maine craft with real provenance' } },
+  { stop:'acadia', cat:'shops', name:'Sherman\'s Maine Coast Book Shop', desc:'Maine\'s oldest bookstore chain — books, games, puzzles, toys and Maine gifts. A great family rainy-day browse for Emile too.', tag:'Bar Harbor · Family', link:gsearch('Shermans bookstore Bar Harbor Maine'), img:'coastal-bookstore', dog:false, rain:true, emile:true, details:{ best:'Books plus games and puzzles for everyone' } },
+  { stop:'acadia', cat:'shops', name:'Cool As A Moose', desc:'The fun Bar Harbor staple — Maine apparel plus a big designer-sunglasses wall (Ray-Ban, Oakley, Costa, Maui Jim). Teen-friendly browsing.', tag:'Bar Harbor · For Emile', tagType:'emile', link:gsearch('Cool As A Moose Bar Harbor Maine'), img:'maine-apparel-shop', dog:false, rain:true, emile:true, details:{ best:'Good sunglasses selection; three storefronts downtown' } },
+  { stop:'acadia', cat:'shops', name:'The Rock and Art Shop', desc:'A quirky Cottage St. shop of minerals, fossils, oddities, jewelry and natural-science finds — a genuinely cool browse for a curious teen.', tag:'Bar Harbor · For Emile', tagType:'emile', link:gsearch('Rock and Art Shop Bar Harbor Maine'), img:'rock-mineral-shop', dog:false, rain:true, emile:true, details:{ best:'Minerals, fossils and curiosities' } },
+
+  // ===== GETTING THERE =====
+  { stop:'firstnight', cat:'logistics', name:'Frosty Acres Campground', desc:'Night 1 stop in the hills of Duanesburg NY at 1,250 ft, right where I-88 meets the Albany interchange. Partial & full RV hookups — electric for the AC. ~6.5 hrs from Annandale.', tag:'Fri Jul 31', link:'http://www.frostyacres.camp/', img:'ny-hilltop-campground', dog:true, details:{ best:'Sets up an easy Saturday to Killington', note:'Call to confirm a full-hookup site + one-night Friday stay; mention rig length and amp needs' } },
+  { stop:'firstnight', cat:'mtb', name:'Killington Bike Park', desc:'Vermont\'s largest bike park — 3 high-speed lifts, 30+ miles from beginner flow to old-school East Coast tech. A couple hours of lift-served riding on the way to Stowe.', tag:'Sat Aug 1', link:'https://killington.com/bike-park-tickets', img:'killington-downhill-bike-park', dog:false, details:{ best:'Covered by your Loam Pass (2 free days each)', hours:'Lifts 10am–5pm, Fri–Sun', note:'Redeem Loam Pass online the night before; cashless resort. Aug 1 is VMBA Days — arrive near 10am to beat the crowd' } },
+  { stop:'firstnight', cat:'logistics', name:'Alt: Lake Lauderdale Campground', desc:'Backup night-1 option further east in Cambridge NY — full hookups, well-reviewed for one-nighters, closest of the NY options to Killington (~1 hr). Longer Friday (~7.5 hrs).', tag:'Backup', link:gsearch('Lake Lauderdale Campground Cambridge NY'), img:'lakeside-campground-ny', dog:true, details:{ best:'Pick this if you want the shortest possible Saturday to Killington' } },
+
+  // ===== BURLINGTON (optional) =====
+  { stop:'burlington', cat:'daytrip', name:'Church Street Marketplace', desc:'Pedestrian-only open-air marketplace — boutiques, cafés, street performers. The walkable heart of Burlington.', tag:'Burlington', link:gsearch('Church Street Marketplace Burlington Vermont'), img:'church-street-burlington', dog:true, rain:true, maggie:true, details:{ best:'Start here, then walk down to the waterfront' } },
+  { stop:'burlington', cat:'water', name:'Burlington Bike Path', desc:'8 flat scenic miles along Lake Champlain with Adirondack views the whole way. Rentals at Local Motion. Dog-friendly.', tag:'Burlington', link:gsearch('Burlington bike path Local Motion Vermont'), img:'lake-champlain-bike-path', dog:true, details:{ best:'Leisure spin or stroll after a hard AM ride' } },
+  { stop:'burlington', cat:'daytrip', name:'Spirit of Ethan Allen Cruise', desc:'A triple-deck Lake Champlain cruise with narrated scenery and dinner-cruise options — could double as your dinner.', tag:'Burlington', link:gsearch('Spirit of Ethan Allen cruise Burlington Vermont'), img:'lake-champlain-cruise-boat', dog:false, maggie:true, details:{ best:'Dinner cruise = lake experience + meal in one', note:'Dinner cruises typically Fri/Sat — check the schedule' } },
+  { stop:'burlington', cat:'food', name:'Shanty on the Shore', desc:'Burlington\'s premier seafood spot with gorgeous Lake Champlain and Adirondack views. A reliable waterfront dinner.', tag:'Burlington', tagType:'food', link:gsearch('Shanty on the Shore Burlington Vermont'), img:'waterfront-seafood-restaurant', dog:false, details:{ best:'Classic lakeside seafood', phone:'802-864-0238' } },
+  { stop:'burlington', cat:'food', name:'Splash at the Boathouse', desc:'Laid-back lakeside dining right on the docks — outdoor seating, dog-friendly, open to sunset. Best sunsets around.', tag:'Burlington', tagType:'food', link:gsearch('Splash at the Boathouse Burlington Vermont'), img:'dockside-dining-sunset', dog:true, details:{ best:'Casual drinks and a bite on the water' } },
+  { stop:'burlington', cat:'daytrip', name:'ECHO Leahy Center', desc:'Interactive lake-ecosystem science museum on the waterfront — 70+ species and a Champ exhibit. Good rainy backup.', tag:'Burlington', link:gsearch('ECHO Leahy Center Burlington Vermont'), img:'aquarium-science-museum', dog:false, rain:true, emile:true, details:{ best:'45–60 min, fun for all ages' } },
+  { stop:'burlington', cat:'daytrip', name:'Shelburne Vineyard', desc:"Vermont's premier winery — 17 acres of cold-climate grapes, award-winning whites and reds, tours and tastings 7 days a week. In the historic village of Shelburne, 10 min south of Burlington.", tag:'Shelburne · 10 min south', link:'https://www.shelburnevineyard.com/', img:'vermont-winery-vineyard-tasting', dog:false, maggie:true, details:{ best:'The must-do winery of Vermont — pair with Church Street and a waterfront dinner', note:'Also visit Shelburne Farms (1,400-acre estate on Lake Champlain) just down the road' } },
+  { stop:'burlington', cat:'daytrip', name:'Shelburne Farms', desc:"A working 1,400-acre farm on Lake Champlain, originally built by the Vanderbilt-Webb family in 1886 — farm tours, artisan cheese (made on-site from their herd), children's farmyard, and sweeping lake views.", tag:'Shelburne · 10 min south', link:gsearch('Shelburne Farms Vermont tours'), img:'shelburne-farms-lake-champlain-vermont', dog:false, details:{ best:'Combine with Shelburne Vineyard for a full Shelburne afternoon', note:'Try the famous Vermont cheddar made on-site' } },
+  { stop:'burlington', cat:'shops', name:'Quarterstaff Games', desc:'Burlington\'s dedicated game store — board games, RPGs, collectible card games (Magic, Pokémon), miniatures, dice and supplies. Emile\'s spot.', tag:'Burlington · For Emile', tagType:'emile', link:gsearch('Quarterstaff Games Burlington Vermont'), img:'game-store-cards', dog:false, rain:true, emile:true, details:{ best:'Vermont\'s premier gaming store — check for event days' } },
+  { stop:'burlington', cat:'shops', name:'The Boardroom Game Café', desc:'Vermont\'s only board-game café, on the Burlington/Winooski line — hundreds of games to play with food and drink. Fun family rainy-day stop.', tag:'Burlington · For Emile', tagType:'emile', link:gsearch('The Boardroom board game cafe Burlington Winooski'), img:'board-game-cafe', dog:false, rain:true, emile:true, details:{ best:'Play any game in their library while you eat' } },
+  { stop:'burlington', cat:'shops', name:'Church Street boutiques', desc:'The pedestrian marketplace is lined with independent boutiques and Vermont makers — the best concentrated browsing of the trip for Maggie.', tag:'Burlington · For Maggie', tagType:'maggie', link:gsearch('Church Street Marketplace Burlington shops boutiques'), img:'downtown-boutique-shopping', dog:true, rain:true, maggie:true, details:{ best:'Hours of independent shops in a walkable stretch' } },
+  { stop:'burlington', cat:'shops', name:'Outdoor Gear Exchange', desc:'A Burlington institution — huge selection of new and used outdoor gear, climbing, camping, and bike equipment at good prices.', tag:'Burlington · Outdoor', link:gsearch('Outdoor Gear Exchange Burlington Vermont'), img:'outdoor-gear-store', dog:false, rain:true, details:{ best:'New and consignment gear, great deals' } },
+];
+
+// ============ STATE ============
+let activeStop = 'all';
+let activeMood = 'all';
+let rainOnly = false;
+let searchTerm = '';
+
+// ============ RENDER ============
+function unsplash(keyword) {
+  return `https://source.unsplash.com/400x300/?${encodeURIComponent(keyword)}`;
+}
+
+function buildStops() {
+  const bar = document.getElementById('stopsBar');
+  bar.innerHTML = STOPS.map(s => `
+    <button class="stop-tab ${s.id===activeStop?'active':''}" data-stop="${s.id}">
+      ${s.name}${s.dates?`<span class="stop-dates">${s.dates}</span>`:''}
+    </button>`).join('');
+  bar.querySelectorAll('.stop-tab').forEach(t => t.onclick = () => { activeStop = t.dataset.stop; buildStops(); render(); });
+}
+
+function buildMoods() {
+  const bar = document.getElementById('moodBar');
+  bar.innerHTML = MOODS.map(m => `
+    <button class="mood-pill ${m.cls||''} ${m.id===activeMood?'active':''}" data-mood="${m.id}">${m.label}</button>`).join('');
+  bar.querySelectorAll('.mood-pill').forEach(p => p.onclick = () => { activeMood = p.dataset.mood; buildMoods(); render(); });
+}
+
+function filtered() {
+  const mood = MOODS.find(m => m.id === activeMood);
+  return ACTIVITIES.filter(a => {
+    if (activeStop !== 'all' && a.stop !== activeStop) return false;
+    if (rainOnly && !a.rain) return false;
+    if (!mood.match(a)) return false;
+    if (searchTerm) {
+      const hay = (a.name + ' ' + a.desc + ' ' + a.tag).toLowerCase();
+      if (!hay.includes(searchTerm.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+
+function cardHtml(a, idx) {
+  const tagCls = a.tagType || '';
+  const badges = [];
+  if (a.rain) badges.push('<span class="badge rain">Indoor</span>');
+  if (a.book) badges.push('<span class="badge book">Book ahead</span>');
+  const catIcon = CATEGORIES[a.cat].icon;
+  return `
+    <div class="card" data-idx="${idx}">
+      <div class="card-img" style="background-image:url('${unsplash(a.img)}')">
+        <div class="card-img-fallback"><i class="ti ${catIcon}"></i></div>
+        ${badges.length?`<div class="card-badges">${badges.join('')}</div>`:''}
+      </div>
+      <div class="card-body">
+        <div class="card-name">${a.name}</div>
+        <div class="card-desc">${a.desc}</div>
+        <div class="card-footer">
+          <span class="card-tag ${tagCls}">${a.tag}</span>
+          <a class="card-link" href="${a.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Visit <i class="ti ti-external-link"></i></a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function render() {
+  const content = document.getElementById('content');
+  const results = filtered();
+  let html = '';
+
+  // stop intro
+  if (activeStop !== 'all' && STOP_INTROS[activeStop]) {
+    const si = STOP_INTROS[activeStop];
+    html += `<div class="stop-intro"><h2>${si.title}</h2><div class="meta">${si.meta}</div><p>${si.text}</p></div>`;
+  }
+
+  if (results.length === 0) {
+    html += `<div class="empty"><i class="ti ti-mood-search"></i><p>Nothing matches those filters. Try clearing search or the rainy-day toggle.</p></div>`;
+    content.innerHTML = html;
+    return;
+  }
+
+  const activeCount = (activeMood!=='all'?1:0) + (rainOnly?1:0) + (searchTerm?1:0);
+  if (activeCount > 0) {
+    html += `<div class="result-count">${results.length} ${results.length===1?'idea':'ideas'}${activeStop!=='all'?' in '+STOPS.find(s=>s.id===activeStop).name:''}</div>`;
+  }
+
+  // group by category, preserving CATEGORIES order
+  const byCat = {};
+  results.forEach(a => { (byCat[a.cat] = byCat[a.cat]||[]).push(a); });
+  Object.keys(CATEGORIES).forEach(catId => {
+    if (!byCat[catId]) return;
+    const c = CATEGORIES[catId];
+    html += `<div class="category"><div class="cat-label"><i class="ti ${c.icon}"></i>${c.label}</div><div class="cards">`;
+    byCat[catId].forEach(a => { html += cardHtml(a, ACTIVITIES.indexOf(a)); });
+    html += `</div></div>`;
+  });
+
+  content.innerHTML = html;
+  content.querySelectorAll('.card').forEach(card => {
+    card.onclick = () => openModal(ACTIVITIES[+card.dataset.idx]);
+  });
+}
+
+function openModal(a) {
+  const overlay = document.getElementById('modalOverlay');
+  const modal = document.getElementById('modal');
+  const d = a.details || {};
+  const mapQuery = encodeURIComponent(a.name + ' ' + (a.tag||''));
+  let detailRows = '';
+  if (d.best) detailRows += `<div class="modal-detail"><i class="ti ti-star"></i><div><strong>Why go:</strong> ${d.best}</div></div>`;
+  if (d.hours) detailRows += `<div class="modal-detail"><i class="ti ti-clock"></i><div>${d.hours}</div></div>`;
+  if (d.phone) detailRows += `<div class="modal-detail"><i class="ti ti-phone"></i><div><a href="tel:${d.phone.replace(/[^0-9]/g,'')}">${d.phone}</a></div></div>`;
+  if (d.access) detailRows += `<div class="modal-detail"><i class="ti ti-map-pin"></i><div>${d.access}</div></div>`;
+  if (d.note) detailRows += `<div class="modal-detail"><i class="ti ti-info-circle"></i><div>${d.note}</div></div>`;
+  const dogRow = a.dog ? `<div class="modal-detail"><i class="ti ti-paw"></i><div>Dog friendly — Luna\'s welcome</div></div>` : '';
+
+  modal.innerHTML = `
+    <div style="position:relative">
+      <div class="modal-img" style="background-image:url('${unsplash(a.img)}')"></div>
+      <button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <h2>${a.name}</h2>
+      <div class="modal-meta">
+        <span class="card-tag ${a.tagType||''}">${a.tag}</span>
+        ${a.rain?'<span class="card-tag fishing">Indoor / rainy-day</span>':''}
+        ${a.book?'<span class="card-tag food">Book ahead</span>':''}
+      </div>
+      <div class="modal-desc">${a.desc}</div>
+      ${detailRows}${dogRow}
+      <div class="modal-actions">
+        <a class="modal-btn primary" href="${a.link}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Website</a>
+        <a class="modal-btn secondary" href="https://www.google.com/maps/search/${mapQuery}" target="_blank" rel="noopener"><i class="ti ti-map-2"></i> Map</a>
+      </div>
+    </div>`;
+  overlay.classList.add('open');
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+
+// ============ EVENTS ============
+document.getElementById('search').addEventListener('input', e => { searchTerm = e.target.value; render(); });
+document.getElementById('rainBtn').addEventListener('click', () => {
+  rainOnly = !rainOnly;
+  document.getElementById('rainBtn').classList.toggle('active', rainOnly);
+  render();
+});
+document.getElementById('modalOverlay').addEventListener('click', e => { if (e.target.id === 'modalOverlay') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+document.getElementById('footerNote').textContent = 'Photos load live from Unsplash and are illustrative. Tap any card for details, phone, and a map link. This is a living plan — as we lock in more (the Aug 13 drive home is still to come), the site grows with it.';
+
+// ============ INIT ============
+buildStops();
+buildMoods();
+render();
+</script>
+</body>
+</html>
